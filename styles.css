@@ -77,7 +77,7 @@ main[id], main section[id], .project-card[id] {
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(62px, 8vw, 112px);
+  font-size: clamp(3rem, 7vw, 6rem);
 }
 
 .hero-role {
@@ -111,6 +111,7 @@ main[id], main section[id], .project-card[id] {
 .hero-preview {
   display: block;
   min-width: 0;
+  max-width: 100%;
   overflow: hidden;
   border: 1px solid #263b4a;
   border-radius: 16px;
@@ -134,6 +135,7 @@ main[id], main section[id], .project-card[id] {
 .hero-preview img {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
 }
 
@@ -322,13 +324,15 @@ main[id], main section[id], .project-card[id] {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
     gap: 24px;
     padding: 44px 0 36px;
   }
+}
 
+@media (max-width: 760px) {
   .showcase-heading {
     display: block;
   }
