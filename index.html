@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=portfolio-layout-2" />
+  <link rel="stylesheet" href="styles.css?v=project-gallery-1" />
 </head>
 <body>
   <header class="site-header">
@@ -41,7 +41,7 @@
         </div>
       </div>
 
-      <a class="hero-preview" href="#tarimzeka">
+      <a class="hero-preview" href="#tarimzeka" data-project-open="tarimzeka" aria-haspopup="dialog">
         <div class="terminal-topbar hero-preview-bar">
           <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
           <span>tarimzeka / dashboard</span>
@@ -171,6 +171,18 @@ Supabase   | projects
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <dialog id="image-viewer" aria-label="Ekran görüntüsü">
+    <div class="image-viewer-toolbar">
+      <div class="image-viewer-navigation">
+        <button type="button" data-image-step="-1" aria-label="Önceki görsel">←</button>
+        <span id="image-viewer-position" aria-live="polite"></span>
+        <button type="button" data-image-step="1" aria-label="Sonraki görsel">→</button>
+      </div>
+      <button type="button" id="image-viewer-close" aria-label="Görseli kapat" autofocus>×</button>
+    </div>
+    <img id="image-viewer-photo" alt="">
+  </dialog>
+
+  <script src="script.js?v=project-gallery-1"></script>
 </body>
 </html>

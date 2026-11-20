@@ -215,7 +215,14 @@ function loadGallery(p){
   if(!p.images || !p.images.length){
     return `<div class="gallery-placeholder single">Bu proje için henüz portföy ekran görüntüsü eklenmedi.</div>`;
   }
-  return `<div class="gallery">${p.images.map((src,i)=>`<figure><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${p.name} ekran görüntüsü ${i+1}" loading="lazy"></a><figcaption>${String(i+1).padStart(2,'0')} / ${String(p.images.length).padStart(2,'0')}</figcaption></figure>`).join('')}</div>`;
+  return `<div class="gallery">${p.images.map((src, index) => `
+    <figure>
+      <button class="gallery-image" type="button" data-gallery-index="${index}"
+        aria-label="${p.name} ekran görüntüsü ${index + 1}: büyüt" aria-haspopup="dialog">
+        <img src="${src}" alt="" loading="lazy" decoding="async">
+      </button>
+      <figcaption>${index + 1} / ${p.images.length}</figcaption>
+    </figure>`).join('')}</div>`;
 }
 function renderTab(tab){if(!activeProject)return; const p=activeProject; tabTitle.textContent=tab==='readme'?'README.md':tab==='architecture'?'architecture.json':tab==='gallery'?'screens/':'sample.code';
   if(tab==='readme') editor.innerHTML=`<span class="readme-sub">${p.index} · ${p.status}</span><h2 class="readme-title">${p.name}</h2><p class="readme-copy">${p.details}</p>${detailBoxes(p)}<div class="tag-row">${p.stack.map(x=>`<span>${x}</span>`).join('')}</div>${p.disclaimer?`<div class="disclaimer">${p.disclaimer}</div>`:''}${p.repo?`<a class="repo-link" href="${p.repo}" target="_blank" rel="noopener">GitHub repository ↗</a>`:''}`;
@@ -226,7 +233,30 @@ function renderTab(tab){if(!activeProject)return; const p=activeProject; tabTitl
 const modalCloseButton = modal.querySelector('.modal-close');
 const modalTitle = document.getElementById('modal-title');
 const modalTabs = [...modal.querySelectorAll('.tab-btn')];
+const imageViewer = document.getElementById('image-viewer');
+const viewerPhoto = document.getElementById('image-viewer-photo');
+const viewerPosition = document.getElementById('image-viewer-position');
+const imageNavigation = imageViewer.querySelectorAll('[data-image-step]');
 let projectTrigger;
+let imageTrigger;
+let imageIndex;
+
+function showGalleryImage(index) {
+  const count = activeProject.images.length;
+  imageIndex = (index + count) % count;
+  viewerPhoto.src = activeProject.images[imageIndex];
+  viewerPhoto.alt = `${activeProject.name} ekran görüntüsü ${imageIndex + 1}`;
+  viewerPosition.textContent = `${imageIndex + 1} / ${count}`;
+  imageNavigation.forEach(button => { button.hidden = count < 2; });
+}
+
+document.getElementById('image-viewer-close').addEventListener('click', () => imageViewer.close());
+imageViewer.addEventListener('close', () => imageTrigger?.focus({ preventScroll: true }));
+imageViewer.addEventListener('click', event => {
+  if (event.target === imageViewer) imageViewer.close();
+  const step = event.target.closest('[data-image-step]');
+  if (step) showGalleryImage(imageIndex + Number(step.dataset.imageStep));
+});
 
 function selectProjectTab(tab) {
   modalTabs.forEach(button => {
@@ -260,17 +290,32 @@ function closeModal() {
 
 document.addEventListener('click', event => {
   const trigger = event.target.closest('[data-project-open]');
-  if (trigger) openProject(trigger);
+  if (!trigger || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openProject(trigger);
 });
 
 modal.addEventListener('click', event => {
   if (event.target.closest('[data-close-modal]')) closeModal();
   const tab = event.target.closest('.tab-btn');
   if (tab) selectProjectTab(tab.dataset.tab);
+  const thumbnail = event.target.closest('[data-gallery-index]');
+  if (thumbnail) {
+    imageTrigger = thumbnail;
+    showGalleryImage(Number(thumbnail.dataset.galleryIndex));
+    imageViewer.showModal();
+  }
 });
 
 document.addEventListener('keydown', event => {
   if (!activeProject) return;
+  if (imageViewer.open) {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showGalleryImage(imageIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+    }
+    return;
+  }
   if (event.key === 'Escape') {
     closeModal();
     return;
