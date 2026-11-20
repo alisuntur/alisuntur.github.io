@@ -14,57 +14,63 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <canvas id="data-space" aria-hidden="true"></canvas>
-  <div class="space-fog" aria-hidden="true"></div>
-  <div class="noise" aria-hidden="true"></div>
-
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Ana sayfa"><span class="brand-mark">AS</span><span class="mono">ali@suntur</span></a>
+    <a class="brand" href="#top" aria-label="Ana sayfa"><span class="brand-mark">AS</span><span>Ali Suntur</span></a>
     <nav class="desktop-nav" aria-label="Ana navigasyon">
-      <a href="#about">Hakkımda</a><a href="#education">Eğitim</a><a href="#skills">Yetenekler</a><a href="#experience">Deneyim</a><a href="#projects">Projeler</a><a href="#certifications">Sertifikalar</a><a href="#contact">İletişim</a>
+      <a href="#projects">Projeler</a><a href="#experience">Deneyim</a><a href="#contact">İletişim</a>
     </nav>
     <div class="header-actions">
-      <a class="status-pill" href="#contact"><span></span><b>Fırsatlara açığım</b></a>
-      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false"><i></i><i></i><i></i></button>
+      <a class="header-cv" href="assets/Ali_Suntur_CV.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="mobile-nav"><i></i><i></i><i></i></button>
     </div>
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobil navigasyon">
-      <a href="#about">Hakkımda</a><a href="#education">Eğitim</a><a href="#skills">Yetenekler</a><a href="#experience">Deneyim</a><a href="#projects">Projeler</a><a href="#certifications">Sertifikalar</a><a href="#contact">İletişim</a>
+      <a href="#projects">Projeler</a><a href="#experience">Deneyim</a><a href="#contact">İletişim</a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="hero section-shell">
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="prompt">$</span> whoami</div>
-        <h1>Merhaba, ben <span class="gradient-text">Ali Suntur.</span><br><span class="typed-line"><span id="role-text">Data Analyst</span><span class="cursor">_</span></span></h1>
-        <div class="identity-loop" aria-label="Kimlik özeti"><span>MIS Graduate · Computer Engineering Minor · Data & Backend Developer</span></div>
-        <p class="hero-lead">İş problemlerini veri, yazılım ve sistem düşüncesiyle çözüme dönüştüren; analitik taraftan backend geliştirmeye kadar uçtan uca ürün geliştirmeyi seven bir geliştiriciyim.</p>
-        <div class="hero-actions"><a class="primary-btn" href="#projects">Projeleri keşfet ↘</a><a class="secondary-btn" href="assets/Ali_Suntur_CV.pdf" target="_blank" rel="noopener">CV görüntüle ↗</a></div>
-        <div class="hero-meta mono"><span><i class="dot"></i> Antalya, Türkiye</span><span>focus: <b>data · backend · enterprise · decision support</b></span></div>
+    <section class="hero section-shell" aria-labelledby="hero-name">
+      <div class="hero-copy">
+        <p class="hero-location"><span class="dot" aria-hidden="true"></span> Antalya, Türkiye</p>
+        <h1 id="hero-name">Ali Suntur</h1>
+        <p class="hero-role">Veri Analitiği ve Backend Geliştirme</p>
+        <p class="hero-lead">Veriyi karar desteğine dönüştüren analizler, API’ler ve kurumsal uygulamalar geliştiriyorum.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#projects">Projeleri incele <span aria-hidden="true">↓</span></a>
+          <a class="secondary-btn" href="assets/Ali_Suntur_CV.pdf" target="_blank" rel="noopener">CV’yi görüntüle <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
 
-      <div class="hero-terminal reveal">
-        <div class="terminal-window glass-card tilt-card">
-          <div class="terminal-topbar"><div class="traffic"><span></span><span></span><span></span></div><div>ali@suntur: ~/portfolio</div><div class="terminal-status">● LIVE</div></div>
-          <div class="terminal-body">
-            <div><span class="term-user">ali@suntur</span>:<span class="term-path">~/portfolio</span>$ cat profile.json</div>
-            <pre class="json"><span>{</span>
-  <span class="json-key">"degree"</span>: <span class="json-string">"Management Information Systems"</span>,
-  <span class="json-key">"minor"</span>: <span class="json-string">"Computer Engineering"</span>,
-  <span class="json-key">"gpa"</span>: <span class="json-number">3.32</span>,
-  <span class="json-key">"focus"</span>: [<span class="json-string">"Data"</span>, <span class="json-string">"Backend"</span>, <span class="json-string">"Enterprise"</span>],
-  <span class="json-key">"available"</span>: <span class="json-bool">true</span>
-<span>}</span></pre>
-            <div><span class="term-user">ali@suntur</span>:<span class="term-path">~/portfolio</span>$ <span id="terminal-command"></span><span class="terminal-caret">█</span></div>
-            <div id="terminal-output" class="terminal-output"></div>
-          </div>
+      <a class="hero-preview" href="#tarimzeka">
+        <div class="terminal-topbar hero-preview-bar">
+          <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span>tarimzeka / dashboard</span>
         </div>
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="floating-chip chip-a">POST /api/analyze → 200</div><div class="floating-chip chip-b">R² ≈ 0.92</div><div class="floating-chip chip-c">docker compose up</div>
-      </div>
+        <img src="assets/projects/tarimzeka/cover.jpg" alt="TarımZeka uygulamasının kontrol paneli" width="1280" height="631" fetchpriority="high">
+        <div class="hero-preview-caption"><div><strong>TarımZeka</strong><span>Tarımsal karar destek platformu</span></div><span class="preview-arrow" aria-hidden="true">↘</span></div>
+      </a>
     </section>
 
-    <section class="signal-strip" aria-hidden="true"><div><span>PYTHON</span><b>✦</b><span>C#</span><b>✦</b><span>ASP.NET CORE</span><b>✦</b><span>FASTAPI</span><b>✦</b><span>REACT</span><b>✦</b><span>POSTGRESQL</span><b>✦</b><span>ML</span><b>✦</b><span>DOCKER</span><b>✦</b><span>PYTHON</span><b>✦</b><span>C#</span><b>✦</b><span>ASP.NET CORE</span></div></section>
+    <section id="projects" class="section-shell content-section projects-section" aria-labelledby="projects-title">
+      <div class="showcase-heading">
+        <h2 id="projects-title">Seçili projeler</h2>
+        <p>Tarımsal karar desteği, tesis otomasyonu ve BT operasyon analitiği üzerine üç çalışma.</p>
+      </div>
+      <div id="project-grid" class="project-grid"></div>
+      <details class="more-projects">
+        <summary>Tüm projeler <span>6 proje daha</span></summary>
+        <div id="more-project-grid" class="project-grid"></div>
+      </details>
+    </section>
+
+
+    <section id="experience" class="section-shell content-section">
+      <div class="section-kicker reveal">Deneyim</div><div class="section-heading wide reveal"><h2>Sahadan yazılıma</h2><p>Kurumsal BT operasyonları ve teknik otomasyon ortamı, geliştirdiğim sistemlerde “gerçek kullanım” tarafını daha iyi görmemi sağladı.</p></div>
+      <div class="timeline">
+        <article class="timeline-item reveal"><div class="timeline-node"></div><div class="timeline-date mono">AĞU 2026 — EYL 2026</div><div class="timeline-card glass-card"><span class="job-type">Staj</span><h3>Technical Automation Intern</h3><p>Fraport TAV Antalya Airport</p><p>Bina otomasyonu, enerji merkezi, SCADA, jeneratör ve UPS altyapılarını gözlemledim. Ardından arıza, bakım, test planı, vardiya devir teslimi ve audit log süreçlerini modelleyen web tabanlı bir operasyon/bakım yönetim sistemi geliştirdim.</p><div class="privacy-note">Portföyde gösterilen proje; şirketin gerçek üretim verisini, gizli sistem ayrıntılarını veya kurumsal kayıtlarını içermez. Arayüz ve örnek içerikler demo / temsili veriyle hazırlanmıştır.</div><div class="tag-row"><span>.NET 9</span><span>React 19</span><span>PostgreSQL</span><span>Docker</span><span>SCADA gözlemi</span></div></div></article>
+        <article class="timeline-item reveal"><div class="timeline-node"></div><div class="timeline-date mono">AĞU 2024 — EYL 2024</div><div class="timeline-card glass-card"><span class="job-type">Staj</span><h3>IT Support Intern</h3><p>Fraport TAV Antalya Airport</p><p>Windows kurulumu, kullanıcı desteği, yazıcı/donanım operasyonları ve servis masası süreçlerinde görev alarak kurumsal BT operasyonlarının günlük işleyişini gözlemledim.</p><div class="tag-row"><span>IT Support</span><span>Windows</span><span>Hardware</span><span>Service Desk</span></div></div></article>
+      </div>
+    </section>
 
     <section id="about" class="section-shell content-section">
       <div class="section-kicker reveal">01 // about_me</div>
@@ -123,16 +129,8 @@ Supabase   | projects
       <div class="learning-strip reveal"><b>Şu an geliştiriyorum</b><span>Power BI</span><span>AWS</span><span>Advanced ASP.NET Core</span><span>Machine Learning</span><span>English / YDS</span></div>
     </section>
 
-    <section id="experience" class="section-shell content-section">
-      <div class="section-kicker reveal">04 // experience.log</div><div class="section-heading wide reveal"><h2>Sahadan yazılıma</h2><p>Kurumsal BT operasyonları ve teknik otomasyon ortamı, geliştirdiğim sistemlerde “gerçek kullanım” tarafını daha iyi görmemi sağladı.</p></div>
-      <div class="timeline">
-        <article class="timeline-item reveal"><div class="timeline-node"></div><div class="timeline-date mono">AĞU 2026 — EYL 2026</div><div class="timeline-card glass-card"><span class="job-type">Staj</span><h3>Technical Automation Intern</h3><p>Fraport TAV Antalya Airport</p><p>Bina otomasyonu, enerji merkezi, SCADA, jeneratör ve UPS altyapılarını gözlemledim. Ardından arıza, bakım, test planı, vardiya devir teslimi ve audit log süreçlerini modelleyen web tabanlı bir operasyon/bakım yönetim sistemi geliştirdim.</p><div class="privacy-note">Portföyde gösterilen proje; şirketin gerçek üretim verisini, gizli sistem ayrıntılarını veya kurumsal kayıtlarını içermez. Arayüz ve örnek içerikler demo / temsili veriyle hazırlanmıştır.</div><div class="tag-row"><span>.NET 9</span><span>React 19</span><span>PostgreSQL</span><span>Docker</span><span>SCADA gözlemi</span></div></div></article>
-        <article class="timeline-item reveal"><div class="timeline-node"></div><div class="timeline-date mono">AĞU 2024 — EYL 2024</div><div class="timeline-card glass-card"><span class="job-type">Staj</span><h3>IT Support Intern</h3><p>Fraport TAV Antalya Airport</p><p>Windows kurulumu, kullanıcı desteği, yazıcı/donanım operasyonları ve servis masası süreçlerinde görev alarak kurumsal BT operasyonlarının günlük işleyişini gözlemledim.</p><div class="tag-row"><span>IT Support</span><span>Windows</span><span>Hardware</span><span>Service Desk</span></div></div></article>
-      </div>
-    </section>
-
     <section id="constellation" class="section-shell content-section">
-      <div class="section-kicker reveal">05 // knowledge_graph</div><div class="section-heading wide reveal"><h2>Teknoloji takımyıldızı</h2><p>Nodelar rastgele değil; veri → servis → veritabanı → arayüz → dağıtım akışını temsil ediyor. Bir node'a tıklayarak o alanda kullandığım detayları görebilirsin.</p></div>
+      <div class="section-kicker reveal">Teknoloji haritası</div><div class="section-heading wide reveal"><h2>Teknoloji takımyıldızı</h2><p>Nodelar rastgele değil; veri → servis → veritabanı → arayüz → dağıtım akışını temsil ediyor. Bir node'a tıklayarak o alanda kullandığım detayları görebilirsin.</p></div>
       <div class="constellation glass-card reveal">
         <div class="constellation-top mono"><span>knowledge-graph://ali-suntur</span><span id="node-status">NODE: DATA</span></div>
         <div class="constellation-body">
@@ -142,13 +140,8 @@ Supabase   | projects
       </div>
     </section>
 
-    <section id="projects" class="section-shell content-section projects-section">
-      <div class="section-kicker reveal">06 // projects</div><div class="section-heading wide reveal"><h2>Seçili projeler</h2><p>Veri analitiği, backend, karar destek, kurumsal uygulamalar ve mobil geliştirme tarafındaki çalışmalarım. Her projede teknik yapı, kullanılan teknolojiler, ekran görüntüleri ve paylaşılabiliyorsa kaynak kod bağlantısı bulunuyor.</p></div>
-      <div id="project-grid" class="project-grid"></div>
-    </section>
-
     <section id="certifications" class="section-shell content-section">
-      <div class="section-kicker reveal">07 // credentials</div><div class="section-heading wide reveal"><h2>Sertifikalar & sürekli öğrenme</h2><p>Kurumsal uygulama, proje yönetimi, güvenlik ve teknoloji tarafında eğitimi proje üretimiyle birlikte sürdürüyorum.</p></div>
+      <div class="section-kicker reveal">Sertifikalar</div><div class="section-heading wide reveal"><h2>Sertifikalar & sürekli öğrenme</h2><p>Kurumsal uygulama, proje yönetimi, güvenlik ve teknoloji tarafında eğitimi proje üretimiyle birlikte sürdürüyorum.</p></div>
       <div class="cert-grid">
         <article class="cert-card glass-card reveal"><span>01</span><h3>Google Project Management</h3><p>Coursera · 2024</p><small>Proje planlama, paydaş yönetimi ve uygulama süreçleri.</small></article>
         <article class="cert-card glass-card reveal"><span>02</span><h3>Logo Netsis Wings Entegre</h3><p>Logo Yazılım</p><small>ERP uygulamaları ve kurumsal kaynak planlama altyapısı.</small></article>
@@ -173,8 +166,8 @@ Supabase   | projects
   <div id="project-modal" class="project-modal" aria-hidden="true">
     <div class="modal-backdrop" data-close-modal></div>
     <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="terminal-topbar editor-topbar"><div class="traffic"><span></span><span></span><span></span></div><div class="editor-file" id="modal-file">README.md</div><button class="modal-close" data-close-modal aria-label="Kapat">×</button></div>
-      <div class="editor-shell"><aside class="editor-sidebar"><div class="editor-brand">EXPLORER</div><button class="tab-btn active" data-tab="readme">README.md</button><button class="tab-btn" data-tab="architecture">architecture.json</button><button class="tab-btn" data-tab="gallery">screens/</button><button class="tab-btn" data-tab="code">sample.code</button></aside><main class="editor-main"><div class="editor-tabs"><span id="tab-title">README.md</span></div><div id="editor-content" class="editor-content"></div></main></div>
+      <div class="terminal-topbar editor-topbar"><div class="traffic"><span></span><span></span><span></span></div><div class="editor-file" id="modal-title"></div><button class="modal-close" data-close-modal aria-label="Kapat">×</button></div>
+      <div class="editor-shell"><aside class="editor-sidebar"><div class="editor-brand">EXPLORER</div><button class="tab-btn active" data-tab="readme">README.md</button><button class="tab-btn" data-tab="architecture">architecture.json</button><button class="tab-btn" data-tab="gallery">screens/</button><button class="tab-btn" data-tab="code">sample.code</button></aside><div class="editor-main"><div class="editor-tabs"><span id="tab-title">README.md</span></div><div id="editor-content" class="editor-content"></div></div></div>
     </div>
   </div>
 

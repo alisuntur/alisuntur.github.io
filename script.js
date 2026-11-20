@@ -1,28 +1,3 @@
-const roles = ["Data Analyst", "Backend Developer", "Business Systems Developer", "ML & Decision Support", "Enterprise Applications"];
-let roleIndex = 0, charIndex = 0, deleting = false;
-const roleEl = document.getElementById("role-text");
-function typeRole(){
-  const current = roles[roleIndex];
-  roleEl.textContent = deleting ? current.slice(0, --charIndex) : current.slice(0, ++charIndex);
-  if(!deleting && charIndex === current.length){deleting=true; setTimeout(typeRole,1200); return;}
-  if(deleting && charIndex === 0){deleting=false; roleIndex=(roleIndex+1)%roles.length;}
-  setTimeout(typeRole,deleting?38:65);
-}
-setTimeout(typeRole,400);
-
-const terminalSequence = [
-  ["python analyze_profile.py", "→ data mindset: active\\n→ backend systems: active\\n→ enterprise thinking: active"],
-  ["git status --short", "✓ portfolio clean\\n✓ projects documented\\n✓ open_to_work = true"],
-  ["curl /api/next-opportunity", '{ "status": "ready", "location": "Antalya / Türkiye" }']
-];
-let seq=0;
-function runTerminal(){
-  const cmd=document.getElementById('terminal-command'), out=document.getElementById('terminal-output');
-  const [text,result]=terminalSequence[seq]; let i=0; cmd.textContent=''; out.textContent='';
-  const timer=setInterval(()=>{cmd.textContent=text.slice(0,++i); if(i>=text.length){clearInterval(timer); setTimeout(()=>{out.textContent=result; setTimeout(()=>{seq=(seq+1)%terminalSequence.length;runTerminal()},2300)},350)}},45);
-}
-setTimeout(runTerminal,800);
-
 const projects = [
   {
     id:'tarimzeka', featured:true, index:'01 / FLAGSHIP · ML + DSS', name:'TarımZeka', status:'MVP / Aktif', statusClass:'',
@@ -170,20 +145,57 @@ routing_parameters.time_limit.seconds = 10`,
     images:["assets/projects/tsp/01.png"]
   }];
 
-function projectVisual(p){
-  if(p.images && p.images.length){
-    return `<div class="project-cover-wrap"><img class="project-cover" src="${p.images[0]}" alt="${p.name} proje ekranı" loading="lazy"><span class="image-count">${p.images.length} görsel</span></div>`;
+const showcaseProjects = {
+  tarimzeka: {
+    category: 'Makine öğrenmesi ve karar desteği',
+    summary: 'Üretim ve iklim verilerini birleştirerek bölgesel tahmin ve ürün önerileri sunan karar destek platformu.',
+    tags: ['XGBoost', 'AHP', 'FastAPI']
+  },
+  automation: {
+    category: 'Kurumsal uygulama',
+    summary: 'Havalimanı stajında geliştirdiğim sistem arıza, bakım ve vardiya devir teslimini tek panelde topluyor.',
+    tags: ['ASP.NET Core', 'React', 'PostgreSQL']
+  },
+  'airport-analytics': {
+    category: 'Veri analitiği',
+    summary: '10.000 sentetik BT destek kaydından SLA ve operasyon performansını gösteren üç analiz paneli.',
+    tags: ['Python', 'Streamlit', 'Plotly']
   }
-  if(p.id==='tarimzeka') return '<div class="project-orb"></div>';
-  return '<div class="project-screen"><header></header><main><aside></aside><section><div class="screen-line"></div><div class="screen-line"></div><div class="screen-line"></div><div class="screen-line"></div></section></main></div>';
+};
+
+function projectVisual(project, hasCover) {
+  if (!project.images?.length) return '';
+  const cover = hasCover ? `assets/projects/${project.id}/cover.jpg` : project.images[0];
+  return `
+    <div class="project-visual">
+      <img src="${cover}" alt="${project.name} uygulama ekranı" loading="lazy" decoding="async">
+    </div>`;
 }
-function renderProjects(){
-  const grid=document.getElementById('project-grid');
-  grid.innerHTML=projects.map(p=>`<article class="project-card reveal ${p.featured?'featured':''}">
-    <div class="project-copy"><div class="project-card-head"><span>${p.index}</span><span class="project-status ${p.statusClass}">${p.status}</span></div><h3>${p.name}</h3><p>${p.summary}</p><div class="tag-row">${p.stack.map(x=>`<span>${x}</span>`).join('')}</div>${p.disclaimer?`<div class="disclaimer">${p.disclaimer}</div>`:''}<div class="project-actions"><button class="small-btn primary" data-project-open="${p.id}">Detayları aç ↗</button>${p.repo?`<a class="small-btn" href="${p.repo}" target="_blank" rel="noopener">Repository ↗</a>`:p.privateProject?'<span class="small-btn private-label">Ticari proje · kaynak kodu özel</span>':''}</div></div><div class="project-visual">${projectVisual(p)}</div></article>`).join('');
-  observeReveals();
+
+function projectCard(project) {
+  const showcase = showcaseProjects[project.id];
+  const cover = projectVisual(project, Boolean(showcase));
+  return `
+    <article id="${project.id}" class="project-card${project.featured ? ' featured' : ''}${cover ? ' has-cover' : ''}">
+      ${cover}
+      <div class="project-copy">
+        ${showcase ? `<p class="project-category">${showcase.category}</p>` : ''}
+        <h3>${project.name}</h3>
+        <p>${showcase?.summary ?? project.summary}</p>
+        <div class="tag-row">${(showcase?.tags ?? project.stack.slice(0, 3)).map(tag => `<span>${tag}</span>`).join('')}</div>
+        ${project.disclaimer && !showcase ? `<div class="disclaimer">${project.disclaimer}</div>` : ''}
+        <div class="project-actions">
+          <button class="small-btn primary" type="button" data-project-open="${project.id}" aria-label="${project.name} proje detaylarını aç">Proje detayları <span aria-hidden="true">↗</span></button>
+          ${project.repo ? `<a class="small-btn" href="${project.repo}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
+        </div>
+      </div>
+    </article>`;
 }
-renderProjects();
+
+document.getElementById('project-grid').innerHTML = projects.filter(project => showcaseProjects[project.id]).map(projectCard).join('');
+document.getElementById('more-project-grid').innerHTML = projects.filter(project => !showcaseProjects[project.id]).map(projectCard).join('');
+
+
 
 const knowledgeNodes = [
  {id:'data',label:'Data',x:'12%',y:'48%',title:'Data & Analytics',desc:'Veri temizleme, KPI tasarlama, keşifsel analiz, görselleştirme ve iş problemine dönük yorumlama.',tags:['Pandas','NumPy','Plotly','Statistics','KPI']},
@@ -206,23 +218,79 @@ function loadGallery(p){
   return `<div class="gallery">${p.images.map((src,i)=>`<figure><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${p.name} ekran görüntüsü ${i+1}" loading="lazy"></a><figcaption>${String(i+1).padStart(2,'0')} / ${String(p.images.length).padStart(2,'0')}</figcaption></figure>`).join('')}</div>`;
 }
 function renderTab(tab){if(!activeProject)return; const p=activeProject; tabTitle.textContent=tab==='readme'?'README.md':tab==='architecture'?'architecture.json':tab==='gallery'?'screens/':'sample.code';
-  if(tab==='readme') editor.innerHTML=`<span class="readme-sub">${p.index} · ${p.status}</span><h2 id="modal-title" class="readme-title">${p.name}</h2><p class="readme-copy">${p.details}</p>${detailBoxes(p)}<div class="tag-row">${p.stack.map(x=>`<span>${x}</span>`).join('')}</div>${p.disclaimer?`<div class="disclaimer">${p.disclaimer}</div>`:''}${p.repo?`<a class="repo-link" href="${p.repo}" target="_blank" rel="noopener">GitHub repository ↗</a>`:''}`;
+  if(tab==='readme') editor.innerHTML=`<span class="readme-sub">${p.index} · ${p.status}</span><h2 class="readme-title">${p.name}</h2><p class="readme-copy">${p.details}</p>${detailBoxes(p)}<div class="tag-row">${p.stack.map(x=>`<span>${x}</span>`).join('')}</div>${p.disclaimer?`<div class="disclaimer">${p.disclaimer}</div>`:''}${p.repo?`<a class="repo-link" href="${p.repo}" target="_blank" rel="noopener">GitHub repository ↗</a>`:''}`;
   if(tab==='architecture') editor.innerHTML=`<pre class="arch-pre">${p.architecture}</pre>`;
   if(tab==='gallery') editor.innerHTML=loadGallery(p);
   if(tab==='code') editor.innerHTML=`<pre class="code-pre">${p.code.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre>`;
 }
-function openProject(id){activeProject=projects.find(x=>x.id===id); if(!activeProject)return; modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.querySelectorAll('.tab-btn').forEach(x=>x.classList.toggle('active',x.dataset.tab==='readme'));renderTab('readme')}
-function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
-document.addEventListener('click',e=>{const p=e.target.closest('[data-project-open]');if(p)openProject(p.dataset.projectOpen);if(e.target.closest('[data-close-modal]'))closeModal();const t=e.target.closest('.tab-btn');if(t){document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));t.classList.add('active');renderTab(t.dataset.tab)}});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+const modalCloseButton = modal.querySelector('.modal-close');
+const modalTitle = document.getElementById('modal-title');
+const modalTabs = [...modal.querySelectorAll('.tab-btn')];
+let projectTrigger;
+
+function selectProjectTab(tab) {
+  modalTabs.forEach(button => {
+    const selected = button.dataset.tab === tab;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+  renderTab(tab);
+  editor.scrollTop = 0;
+}
+
+function openProject(trigger) {
+  activeProject = projects.find(project => project.id === trigger.dataset.projectOpen);
+  if (!activeProject) return;
+  projectTrigger = trigger;
+  modalTitle.textContent = activeProject.name;
+  selectProjectTab('readme');
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  modalCloseButton.focus();
+}
+
+function closeModal() {
+  modal.classList.remove('open');
+  projectTrigger.focus();
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  activeProject = null;
+}
+
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('[data-project-open]');
+  if (trigger) openProject(trigger);
+});
+
+modal.addEventListener('click', event => {
+  if (event.target.closest('[data-close-modal]')) closeModal();
+  const tab = event.target.closest('.tab-btn');
+  if (tab) selectProjectTab(tab.dataset.tab);
+});
+
+document.addEventListener('keydown', event => {
+  if (!activeProject) return;
+  if (event.key === 'Escape') {
+    closeModal();
+    return;
+  }
+  if (event.key !== 'Tab') return;
+  const controls = [...modal.querySelectorAll('button, a[href]')];
+  const first = controls[0];
+  const last = controls.at(-1);
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+
+
 
 function observeReveals(){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el));}
 observeReveals();
 
 const menuBtn=document.getElementById('menu-toggle'), mobileNav=document.getElementById('mobile-nav');menuBtn.addEventListener('click',()=>{const open=mobileNav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open))});mobileNav.addEventListener('click',e=>{if(e.target.tagName==='A'){mobileNav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}});
-
-const canvas=document.getElementById('data-space'),ctx=canvas.getContext('2d');let w,h,dpr,nodes=[],mouse={x:-9999,y:-9999};
-function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.min(95,Math.max(45,Math.floor(w*h/18000)));nodes=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,r:Math.random()*1.3+.4}))}
-function draw(){ctx.clearRect(0,0,w,h);for(const n of nodes){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>w)n.vx*=-1;if(n.y<0||n.y>h)n.vy*=-1;const dx=n.x-mouse.x,dy=n.y-mouse.y,dm=Math.hypot(dx,dy);if(dm<120){n.x+=dx/dm*.25;n.y+=dy/dm*.25}ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle='rgba(150,190,255,.42)';ctx.fill()}for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<115){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(105,231,255,${(1-d/115)*.10})`;ctx.stroke()}}requestAnimationFrame(draw)}
-addEventListener('resize',resize);addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});resize();draw();
-
-document.querySelectorAll('.tilt-card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(900px) rotateX(${-y*4}deg) rotateY(${x*5}deg)`});card.addEventListener('pointerleave',()=>card.style.transform='')});
