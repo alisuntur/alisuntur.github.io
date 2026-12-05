@@ -20,7 +20,7 @@ frontend/src/
     id:'automation', index:'02 / ENTERPRISE · O&M', name:'Technical Automation O&M', status:'Staj Projesi', statusClass:'',
     summary:'Arıza, bakım, test, vardiya, ekipman geçmişi, raporlama, bildirim ve audit log modüllerine sahip operasyon ve bakım yönetim sistemi.',
     stack:['ASP.NET Core .NET 9','React','TypeScript','PostgreSQL','EF Core','JWT','Docker'],
-    metrics:[['Raporlama','Excel + PDF'],['Auth','JWT / RBAC'],['Test','Integration']], repo:'https://github.com/alisuntur/staj-project',
+    metrics:[['Raporlama','Excel + PDF'],['Auth','JWT / RBAC'],['Test','Integration']], repo:'https://github.com/alisuntur/techops',
     architecture:'React + TypeScript → apiClient + JWT → ASP.NET Core Web API\n                                      ↓\n                         Controllers → Services → EF Core\n                                      ↓\n                                PostgreSQL\n                                      ↓\n                         Excel / PDF reporting',
     code:`POST /api/faults
 PATCH /api/faults/{id}/status
