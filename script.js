@@ -17,7 +17,7 @@ frontend/src/
     images:["assets/projects/tarimzeka/01.png", "assets/projects/tarimzeka/02.png", "assets/projects/tarimzeka/03.png", "assets/projects/tarimzeka/04.png", "assets/projects/tarimzeka/05.png", "assets/projects/tarimzeka/06.png", "assets/projects/tarimzeka/07.png", "assets/projects/tarimzeka/08.png", "assets/projects/tarimzeka/09.png", "assets/projects/tarimzeka/10.png", "assets/projects/tarimzeka/11.png", "assets/projects/tarimzeka/12.png", "assets/projects/tarimzeka/13.png", "assets/projects/tarimzeka/14.png", "assets/projects/tarimzeka/15.png", "assets/projects/tarimzeka/16.png", "assets/projects/tarimzeka/17.png", "assets/projects/tarimzeka/18.png", "assets/projects/tarimzeka/19.png", "assets/projects/tarimzeka/20.png"]
   },
   {
-    id:'automation', index:'02 / ENTERPRISE · O&M', name:'Technical Automation O&M', status:'Staj Projesi', statusClass:'',
+    id:'automation', index:'02 / ENTERPRISE · O&M', name:'TechOps — Technical Operations', status:'Staj Projesi', statusClass:'',
     summary:'Arıza, bakım, test, vardiya, ekipman geçmişi, raporlama, bildirim ve audit log modüllerine sahip operasyon ve bakım yönetim sistemi.',
     stack:['ASP.NET Core .NET 9','React','TypeScript','PostgreSQL','EF Core','JWT','Docker'],
     metrics:[['Raporlama','Excel + PDF'],['Auth','JWT / RBAC'],['Test','Integration']], repo:'https://github.com/alisuntur/techops',
@@ -35,7 +35,7 @@ GET /api/audit-logs`,
     id:'airport-analytics', index:'03 / DATA ANALYTICS', name:'Airport IT Ops Analytics', status:'Portfolio', statusClass:'',
     summary:'10.000 sentetik IT ticket üzerinden SLA, olay, departman ve varlık etkisini analiz eden Streamlit dashboard projesi.',
     stack:['Python','Pandas','NumPy','Streamlit','Plotly'],
-    metrics:[['Veri','10K sentetik ticket'],['Panel','3 analitik görünüm'],['Amaç','KPI + SLA']], repo:'https://github.com/alisuntur/airport-it-operations-analytics-dashboard',
+    metrics:[['Veri','10K sentetik ticket'],['SLA','%76,75 (sentetik)'],['İlk yanıt','%87,15 (sentetik)']], repo:'https://github.com/alisuntur/airport-it-operations-analytics-dashboard',
     architecture:'Synthetic CSV datasets → Pandas validation/filtering → Streamlit pages\n                                          ↓\n                         Plotly charts + KPI cards',
     code:`DATA_PATH = BASE_DIR / "data" / "airport_it_tickets_10000.csv"
 
@@ -53,16 +53,16 @@ pages = [
   {
     id:'inventory', index:'04 / FULL STACK · ERP-LIKE', name:'Halı Sarayı / Inventory Management', status:'MVP', statusClass:'',
     summary:'Halı bayileri için satış, stok, müşteri, tedarikçi, satın alma ve finans süreçlerini tek panelde birleştiren yönetim sistemi.',
-    stack:['React','TypeScript','Tailwind','NestJS','TypeORM','PostgreSQL','Docker'],
+    stack:['React','TypeScript','Tailwind','NestJS','TypeORM','PostgreSQL'],
     metrics:[['Frontend','React + Vite'],['Backend','NestJS'],['DB','PostgreSQL']], repo:'https://github.com/alisuntur/inventory-management-system',
-    architecture:'React + TanStack Query → NestJS REST API → TypeORM → PostgreSQL\n                                              ↓\n                                    Redis / PgAdmin',
+    architecture:'React + TanStack Query → NestJS REST API → TypeORM → PostgreSQL',
     code:`GET    /customers
 POST   /sales
 PATCH  /purchases/:id
 GET    /finance/stats
 GET    /dashboard/overview`,
     details:'Stok kontrolü, satış yönetimi, tedarik zinciri, müşteri portföyü, finans takibi ve analitik dashboard gibi ERP-benzeri süreçleri tek platformda bir araya getiriyor.',
-    disclaimer:'Örnek müşteri, ürün, satış ve finans kayıtları demo verisidir; gerçek ticari veri içermez.',
+    disclaimer:'Yerel demo prototipi; kimlik doğrulama ve eşzamanlı stok güncellemeleri geliştirme gerektirir. Gerçek ticari veri kullanılmamalıdır.',
     images:["assets/projects/inventory/01.png", "assets/projects/inventory/02.png", "assets/projects/inventory/03.png", "assets/projects/inventory/04.png", "assets/projects/inventory/05.png", "assets/projects/inventory/06.png", "assets/projects/inventory/07.png", "assets/projects/inventory/08.png"]
   },
   {
@@ -77,7 +77,7 @@ Expense tracking
 RBAC (manager / staff)
 Excel receipt export`,
     details:'Seyahat acentelerinin günlük operasyonlarını tek arayüzde yönetmek için geliştirilen yönetim paneli. Dashboard, takvim, finans, belge yükleme ve Excel makbuz üretimi gibi iş akışları içeriyor.',
-    disclaimer:'Gösterilen müşteri ve finans kayıtları demo/temsili veridir.',
+    disclaimer:'Yerel demo prototipi; belge güvenliği ve tüm rol/acente erişim kontrolleri doğrulanmadan gerçek kişisel veri kullanılmamalıdır.',
     images:["assets/projects/agencyinfo/01.png", "assets/projects/agencyinfo/02.png", "assets/projects/agencyinfo/03.png", "assets/projects/agencyinfo/04.png", "assets/projects/agencyinfo/05.png", "assets/projects/agencyinfo/06.png", "assets/projects/agencyinfo/07.png", "assets/projects/agencyinfo/08.png", "assets/projects/agencyinfo/09.png"]
   },
   {
@@ -141,7 +141,7 @@ routing_parameters.local_search_metaheuristic = (
 )
 routing_parameters.time_limit.seconds = 10`,
     details:'Gezgin Satıcı Problemini lojistik senaryosuna uygulayan eğitim amaçlı optimizasyon projesi. İstanbul’daki depodan başlayıp dokuz şehri birer kez ziyaret ederek yeniden İstanbul’a dönen turun mesafesini minimize ediyor. Haversine ile mesafe matrisi oluşturuluyor, OR-Tools ile rota aranıyor; toplam mesafeden yakıt ve tahmini maliyet hesaplanarak Folium üzerinde interaktif harita üretiliyor.',
-    disclaimer:'Yakıt tüketimi, yakıt fiyatı ve karayolu yaklaşım katsayısı proje senaryosundaki varsayımlardır; çıktı gerçek lojistik maliyet teklifi değildir.',
+    disclaimer:'Yakıt ve mesafe varsayımsaldır; sezgisel çözüm global optimum garantilemez. Harita gerçek yol geometrisi değildir.',
     images:["assets/projects/tsp/01.png"]
   }];
 
@@ -160,12 +160,15 @@ const showcaseProjects = {
     category: 'Veri analitiği',
     summary: '10.000 sentetik BT destek kaydından SLA ve operasyon performansını gösteren üç analiz paneli.',
     tags: ['Python', 'Streamlit', 'Plotly']
-  }
+  },
+  inventory: { category: 'ERP ve iş süreçleri', summary: 'Satış, stok, satın alma ve finans işlemlerini birleştiren perakende yönetim prototipi.', tags: ['NestJS', 'React', 'PostgreSQL'] },
+  agencyinfo: { category: 'Turizm ve operasyon yönetimi', summary: 'Rezervasyon, araç, gider ve Excel raporlarını bir araya getiren acente yönetim prototipi.', tags: ['Django', 'SQLite', 'openpyxl'] },
+  tsp: { category: 'Yöneylem araştırması', summary: 'Yaklaşık mesafe matrisiyle TSP rota araması ve tahmini yakıt maliyeti görselleştirmesi.', tags: ['Python', 'OR-Tools', 'Folium'] }
 };
 
 function projectVisual(project, hasCover) {
   if (!project.images?.length) return '';
-  const cover = hasCover ? `assets/projects/${project.id}/cover.jpg` : project.images[0];
+  const cover = hasCover && ['tarimzeka','automation','airport-analytics'].includes(project.id) ? `assets/projects/${project.id}/cover.jpg` : project.images[0];
   return `
     <div class="project-visual">
       <img src="${cover}" alt="${project.name} uygulama ekranı" loading="lazy" decoding="async">
@@ -335,7 +338,7 @@ document.addEventListener('keydown', event => {
 
 
 
-function observeReveals(){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el));}
+function observeReveals(){if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible')); return; } const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el));}
 observeReveals();
 
 const menuBtn=document.getElementById('menu-toggle'), mobileNav=document.getElementById('mobile-nav');menuBtn.addEventListener('click',()=>{const open=mobileNav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open))});mobileNav.addEventListener('click',e=>{if(e.target.tagName==='A'){mobileNav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}});
