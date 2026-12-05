@@ -444,3 +444,10 @@ main[id], main section[id], .project-card[id] {
     aspect-ratio: 2 / 1;
   }
 }
+
+/* Career refresh */
+.career-status { color: #91e7f0; font-size: 14px; font-weight: 600; margin: 16px 0 0; }
+.english-intro { color: #acbed1; font-size: 13px; line-height: 1.6; max-width: 48ch; margin: 10px 0 0; }
+.analytics-steps { display: grid; gap: 8px; margin: 16px 0; color: #b5c1d4; font: 12px var(--mono); }
+.analytics-steps span { padding: 8px 10px; border-left: 2px solid #91e7f0; background: rgba(255,255,255,.035); }
+@media (max-width: 640px) { .hero-actions { flex-wrap: wrap; } .project-copy .project-actions { flex-wrap: wrap; } }
