@@ -26,3 +26,6 @@ Project descriptions distinguish portfolio prototypes, synthetic data and limita
 ## Verification
 
 Review project links, mobile navigation, keyboard focus, gallery controls and responsive layout before publishing. Browser rendering and end-to-end interaction tests were not executed for this revision.
+
+## Browser security
+A meta Content Security Policy and referrer policy restrict browser resources. External links isolate their opener. Inline styles remain allowed for existing dynamic styling. GitHub Pages response-header controls (including frame-ancestors) are outside this change. The portfolio intentionally remains public. Test rendering, galleries and browser CSP console before publishing.
