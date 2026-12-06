@@ -174,7 +174,7 @@ function projectCard(project) {
         ${project.disclaimer && !showcase ? `<div class="disclaimer">${project.disclaimer}</div>` : ''}
         <div class="project-actions">
           <button class="small-btn primary" type="button" data-project-open="${project.id}" aria-label="${project.name} proje detaylarını aç">Proje detayları <span aria-hidden="true">↗</span></button>
-          ${project.repo ? `<a class="small-btn" href="${project.repo}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
+          ${project.repo ? `<a class="small-btn" href="${project.repo}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ''}
         </div>
       </div>
     </article>`;
@@ -213,7 +213,7 @@ function loadGallery(p){
     </figure>`).join('')}</div>`;
 }
 function renderTab(tab){if(!activeProject)return; const p=activeProject; tabTitle.textContent=tab==='readme'?'README.md':tab==='architecture'?'architecture.json':tab==='gallery'?'screens/':'sample.code';
-  if(tab==='readme') editor.innerHTML=`<span class="readme-sub">${p.index} · ${p.status}</span><h2 class="readme-title">${p.name}</h2><p class="readme-copy">${p.details}</p>${detailBoxes(p)}<div class="tag-row">${p.stack.map(x=>`<span>${x}</span>`).join('')}</div>${p.disclaimer?`<div class="disclaimer">${p.disclaimer}</div>`:''}${p.repo?`<a class="repo-link" href="${p.repo}" target="_blank" rel="noopener">GitHub repository ↗</a>`:''}`;
+  if(tab==='readme') editor.innerHTML=`<span class="readme-sub">${p.index} · ${p.status}</span><h2 class="readme-title">${p.name}</h2><p class="readme-copy">${p.details}</p>${detailBoxes(p)}<div class="tag-row">${p.stack.map(x=>`<span>${x}</span>`).join('')}</div>${p.disclaimer?`<div class="disclaimer">${p.disclaimer}</div>`:''}${p.repo?`<a class="repo-link" href="${p.repo}" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>`:''}`;
   if(tab==='architecture') editor.innerHTML=`<pre class="arch-pre">${p.architecture}</pre>`;
   if(tab==='gallery') editor.innerHTML=loadGallery(p);
   if(tab==='code') editor.innerHTML=`<pre class="code-pre">${p.code.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre>`;
