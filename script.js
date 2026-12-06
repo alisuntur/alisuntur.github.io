@@ -97,22 +97,7 @@ Excel receipt export`,
     disclaimer:''
   },
   {
-    id:'rentops', index:'07 / COMMERCIAL · PRIVATE', name:'RentOps', status:'Geliştiriliyor', statusClass:'dev',
-    summary:'Araç kiralama operasyonlarının rezervasyon, uygunluk, araç atama, sözleşme, ödeme, yetkilendirme ve audit süreçlerini yöneten ticari masaüstü uygulaması.',
-    stack:['Rust','Tauri','TypeScript','SQLite'],
-    metrics:[['Durum','In development'],['Model','Commercial / Private'],['Odak','Rental Operations']], repo:null, privateProject:true,
-    architecture:'Tauri Desktop UI → TypeScript state → Rust commands → SQLite\n                                      ↓\n                      Reservation & availability engine\n                                      ↓\n                    Vehicle assignment · Audit · Reporting',
-    code:`reservation.create()
-availability.check()
-vehicle.assign()
-contract.prepare()
-payment.record()
-audit.append()`,
-    details:'Araç kiralama operasyonlarını tek masaüstü uygulamada yönetmek için geliştirilen ticari proje. Rezervasyon yaşam döngüsü, araç uygunluk ve çakışma kontrolü, araç atama, müşteri ve sözleşme süreçleri, ödeme takibi, rol bazlı yetkilendirme, audit kayıtları ve operasyon raporlamasına odaklanıyor. Native masaüstü deneyimi için Tauri ve Rust tabanlı mimari kullanılıyor.',
-    disclaimer:'Ticari ve kapalı kaynak projedir. Kaynak kodu, iş kuralları ve projeye özgü ticari detaylar public olarak paylaşılmamaktadır.'
-  },
-  {
-    id:'nutrijourney', index:'08 / TEAM JAM PROJECT', name:'NutriJourney', status:'Jam Projesi', statusClass:'',
+    id:'nutrijourney', index:'07 / TEAM JAM PROJECT', name:'NutriJourney', status:'Jam Projesi', statusClass:'',
     summary:'Google Oyun ve Uygulama Akademisi kapsamındaki jam etkinliğinde ekip olarak geliştirilen Flutter mobil uygulaması. Projede UI ve frontend geliştirme görevlerini üstlendim.',
     stack:['Flutter','Dart','Firebase','UI Development','Frontend'],
     metrics:[['Etkinlik','Oyun ve Uygulama Akademisi'],['Rol','UI + Frontend'],['Çalışma','Takım Projesi']], repo:'https://github.com/alisuntur/nutri_journey',
@@ -128,7 +113,7 @@ windows/`,
     images:["assets/projects/nutrijourney/01.jpg", "assets/projects/nutrijourney/02.jpg", "assets/projects/nutrijourney/03.jpg", "assets/projects/nutrijourney/04.jpg", "assets/projects/nutrijourney/05.jpg", "assets/projects/nutrijourney/06.jpg", "assets/projects/nutrijourney/07.jpg", "assets/projects/nutrijourney/08.jpg"]
   },
   {
-    id:'tsp', index:'09 / OPTIMIZATION · OR-TOOLS', name:'Eco-Route / TSP Route Optimization', status:'MVP', statusClass:'',
+    id:'tsp', index:'08 / OPTIMIZATION · OR-TOOLS', name:'Eco-Route / TSP Route Optimization', status:'MVP', statusClass:'',
     summary:'İstanbul çıkışlı çoklu teslimat senaryosunda en kısa turu arayan; rota, mesafe, yakıt ve maliyet çıktısını interaktif haritada gösteren optimizasyon projesi.',
     stack:['Python','Google OR-Tools','Folium','Haversine','Optimization'],
     metrics:[['Problem','Travelling Salesman'],['Solver','OR-Tools'],['Çıktı','Interactive Map']], repo:'https://github.com/alisuntur/TSP-OR-Tools',
